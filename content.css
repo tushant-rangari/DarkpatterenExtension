@@ -1,0 +1,231 @@
+/* Dark Pattern Detector — Content CSS
+   Highlights, tooltips, and floating badge injected into the page */
+
+/* ============================================
+   HIGHLIGHT OVERLAYS
+   ============================================ */
+
+.dpd-highlight {
+  position: relative !important;
+  transition: box-shadow 0.3s ease, outline 0.3s ease !important;
+}
+
+/* High severity — red pulsing outline */
+.dpd-severity-high {
+  outline: 2.5px solid rgba(239, 68, 68, 0.85) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.15),
+              0 0 20px rgba(239, 68, 68, 0.1) !important;
+  animation: dpd-pulse-high 2s ease-in-out infinite !important;
+}
+
+/* Medium severity — orange outline */
+.dpd-severity-medium {
+  outline: 2.5px solid rgba(245, 158, 11, 0.85) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.15),
+              0 0 16px rgba(245, 158, 11, 0.08) !important;
+  animation: dpd-pulse-medium 2.5s ease-in-out infinite !important;
+}
+
+/* Low severity — yellow outline */
+.dpd-severity-low {
+  outline: 2px dashed rgba(234, 179, 8, 0.7) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.1) !important;
+}
+
+@keyframes dpd-pulse-high {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.15), 0 0 20px rgba(239, 68, 68, 0.1); }
+  50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.25), 0 0 30px rgba(239, 68, 68, 0.15); }
+}
+
+@keyframes dpd-pulse-medium {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.15), 0 0 16px rgba(245, 158, 11, 0.08); }
+  50% { box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.2), 0 0 24px rgba(245, 158, 11, 0.12); }
+}
+
+/* ============================================
+   FLOATING BADGE
+   ============================================ */
+
+.dpd-badge {
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  z-index: 2147483647 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 10px 16px !important;
+  border-radius: 50px !important;
+  cursor: pointer !important;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(16px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3),
+              0 0 0 1px rgba(255, 255, 255, 0.1) inset !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.dpd-badge:hover {
+  transform: scale(1.08) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4),
+              0 0 0 1px rgba(255, 255, 255, 0.15) inset !important;
+}
+
+.dpd-badge:active {
+  transform: scale(0.95) !important;
+}
+
+.dpd-badge-icon {
+  width: 22px !important;
+  height: 22px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.dpd-badge-icon svg {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+.dpd-badge-count {
+  min-width: 20px !important;
+  text-align: center !important;
+  line-height: 1 !important;
+}
+
+/* Safe — green */
+.dpd-badge-safe {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.9), rgba(5, 150, 105, 0.9)) !important;
+}
+
+/* Warning — orange */
+.dpd-badge-warning {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.9), rgba(217, 119, 6, 0.9)) !important;
+}
+
+/* Danger — red */
+.dpd-badge-danger {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.9), rgba(220, 38, 38, 0.9)) !important;
+  animation: dpd-badge-glow 2s ease-in-out infinite !important;
+}
+
+@keyframes dpd-badge-glow {
+  0%, 100% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1) inset, 0 0 20px rgba(239, 68, 68, 0.2); }
+  50% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1) inset, 0 0 40px rgba(239, 68, 68, 0.35); }
+}
+
+.dpd-badge-disabled {
+  opacity: 0.5 !important;
+  filter: grayscale(0.8) !important;
+}
+
+/* ============================================
+   TOOLTIP
+   ============================================ */
+
+.dpd-tooltip {
+  position: absolute !important;
+  z-index: 2147483646 !important;
+  width: 320px !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4),
+              0 0 0 1px rgba(255, 255, 255, 0.06) inset !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  animation: dpd-tooltip-in 0.2s ease-out !important;
+  pointer-events: none !important;
+}
+
+@keyframes dpd-tooltip-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dpd-tooltip-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 10px 14px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #fff !important;
+}
+
+.dpd-tooltip-high {
+  background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+}
+
+.dpd-tooltip-medium {
+  background: linear-gradient(135deg, #d97706, #b45309) !important;
+}
+
+.dpd-tooltip-low {
+  background: linear-gradient(135deg, #ca8a04, #a16207) !important;
+}
+
+.dpd-tooltip-icon {
+  font-size: 16px !important;
+  line-height: 1 !important;
+}
+
+.dpd-tooltip-type {
+  flex: 1 !important;
+}
+
+.dpd-tooltip-severity {
+  font-size: 10px !important;
+  padding: 2px 8px !important;
+  border-radius: 20px !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+  letter-spacing: 0.5px !important;
+}
+
+.dpd-tooltip-body {
+  padding: 12px 14px !important;
+  background: rgba(15, 15, 20, 0.95) !important;
+  color: #e2e8f0 !important;
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+}
+
+.dpd-tooltip-body p {
+  margin: 0 0 8px 0 !important;
+  color: #e2e8f0 !important;
+}
+
+.dpd-tooltip-category {
+  font-size: 11px !important;
+  color: #94a3b8 !important;
+  padding-top: 6px !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.15) !important;
+}
+
+/* ============================================
+   ENSURE DPD UI IS NEVER AFFECTED BY PAGE STYLES
+   ============================================ */
+.dpd-ui,
+.dpd-ui * {
+  box-sizing: border-box !important;
+  line-height: normal !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  text-decoration: none !important;
+  text-indent: 0 !important;
+  text-shadow: none !important;
+  word-spacing: normal !important;
+  direction: ltr !important;
+  float: none !important;
+  clear: none !important;
+  margin: 0 !important;
+}
