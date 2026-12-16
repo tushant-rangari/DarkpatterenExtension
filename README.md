@@ -2,7 +2,8 @@
 
 A Chrome/Edge extension that scans the page you are viewing for **dark patterns**, the manipulative interface tricks that push you into choices you would not otherwise make. It outlines what it finds, explains why it was flagged, and gives the page a **0–100 manipulation score**.
 
-Everything runs locally in your browser. The extension makes no network requests.
+> **A score of 0 or an “All Clear!” message does not guarantee that a page is safe.**
+> The extension can miss dark patterns or fail to retrieve scan results. Check the site address, charges and renewal terms yourself. Read the [security policy](SECURITY.md) for limitations and private reporting instructions.
 
 ## What it detects
 
@@ -104,10 +105,10 @@ A `MutationObserver` watches for newly added elements and triggers a rescan afte
 
 ## Privacy and permissions
 
-- **No data leaves your browser.** The code contains no network calls: no `fetch`, no `XMLHttpRequest`, no analytics.
+- Scans run locally in your browser. The popup may contact Google Fonts to load its typeface.
 - **`activeTab`** lets the popup read the current tab's URL and talk to it.
 - **`storage`** is declared in the manifest but not used by the current version.
-- Content scripts run on all pages (`<all_urls>`) so scanning works wherever you browse.
+- The extension requests access to `<all_urls>`, but browser restrictions can prevent it from scanning some pages.
 
 ## Development
 
@@ -172,8 +173,12 @@ A flag means "look closer". It is not a legal finding about the site.
 
 ## Contributing
 
-Issues and pull requests are welcome. If you found a false positive or a missed pattern, open an issue with the page address, a screenshot and which category was involved.
+Found a missed pattern or a false alarm? See the [contributing guide](CONTRIBUTING.md) for how to report it or propose a fix.
 
 ## Background
 
 The term "dark patterns" was coined by Harry Brignull; see [Dark Patterns: Deception vs. Honesty in UI Design](https://alistapart.com/article/dark-patterns-deception-vs-honesty-in-ui-design/) (A List Apart, 2011).
+
+## License
+
+Dark Pattern Detector is licensed under the [MIT License](LICENSE).
